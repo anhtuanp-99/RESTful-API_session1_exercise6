@@ -1,0 +1,41 @@
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '3.2.5' // Đưa về phiên bản ổn định (Spring Boot chưa có bản 4.1.0 thực tế)
+	id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.example'
+version = '0.0.1-SNAPSHOT'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(21)
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	// 1. Đổi 'spring-boot-starter-webmvc' thành 'spring-boot-starter-web' (đây là tên chuẩn của Spring)
+	implementation 'org.springframework.boot:spring-boot-starter-web'
+
+	// 2. Thêm DevTools để tự động reload code như đã hướng dẫn ở bước trước
+	developmentOnly 'org.springframework.boot:spring-boot-devtools'
+
+	// 3. Sửa lại cấu hình Lombok chuẩn để IntelliJ nhận diện được các Annotation (@Data, @Getter, @Setter,...)
+	compileOnly 'org.projectlombok:lombok'
+	annotationProcessor 'org.projectlombok:lombok'
+
+	testCompileOnly 'org.projectlombok:lombok'
+	testAnnotationProcessor 'org.projectlombok:lombok'
+
+	// 4. Đổi 'spring-boot-starter-webmvc-test' thành 'spring-boot-starter-test' (chứa đầy đủ thư viện test gồm cả JUnit)
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
+}
